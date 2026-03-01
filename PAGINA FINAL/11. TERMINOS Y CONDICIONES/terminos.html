@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Términos y Condiciones - Suma Selva</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+            rel="stylesheet"
+    />
+    <style>
+        /* Set base background and watermark via pseudo-element */
+        body {
+            background-color: #F2F0E9;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('../7. QUIENES SOMOS/logo.png');
+            background-size: 40%;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            opacity: 0.07;
+            pointer-events: none;
+            z-index: -1;
+        }
+        /* Custom font classes */
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        .font-mont {
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* Ensure that all h1-h3 use Cinzel for section titles */
+        h1, h2, h3 {
+            font-family: 'Cinzel', serif;
+        }
+    </style>
+</head>
+<body class="font-mont text-gray-800">
+<!-- Header with small logo -->
+<header class="bg-white/60 backdrop-blur-md p-4 shadow-md flex justify-center items-center">
+    <div class="flex items-center gap-6">
+        <img src="../7. QUIENES SOMOS/logo.png" alt="Logo Suma Selva" class="h-10 md:h-12 w-auto" />
+
+        <h1 class="text-xl md:text-2xl font-cinzel text-[#1a472a] tracking-wider">
+            Suma Selva - Términos y Condiciones
+        </h1>
+    </div>
+</header>
+<!-- Download Button (Premium Style) -->
+<div class="container mx-auto my-6 flex justify-center" data-aos="fade-up">
+    <a href="terminos-y-condiciones-suma-selva.pdf"
+       download="Terminos_y_Condiciones_Suma_Selva.pdf"
+       class="inline-flex items-center gap-2 bg-[#1a472a] text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-[#c15b3e] transition">
+        <i class="fas fa-download"></i>
+        Descargar versión PDF
+    </a>
+</div>
+<!-- Main Container with Sticky Sidebar and Content -->
+<div class="container mx-auto flex flex-col md:flex-row pb-16">
+    <!-- Sidebar (Desktop Only) -->
+    <aside class="hidden md:block md:w-1/4 md:pr-4">
+        <div id="sidebar" class="sticky top-10 bg-white/60 backdrop-blur-md p-6 rounded-lg shadow-xl" data-aos="fade-up">
+            <h2 class="text-2xl font-cinzel text-[#1a472a] mb-4">Índice</h2>
+            <nav>
+                <ul class="space-y-3 text-sm">
+                    <li>
+                        <a href="#politica" class="sidebar-link hover:text-[#c15b3e] transition">Política de Privacidad</a>
+                        <ul class="pl-4 mt-1 space-y-1 text-xs">
+                            <li><a href="#responsable" class="sidebar-link hover:text-[#c15b3e] transition">1. Identificación del Responsable</a></li>
+                            <li><a href="#normativo" class="sidebar-link hover:text-[#c15b3e] transition">2. Marco Normativo</a></li>
+                            <li><a href="#datos" class="sidebar-link hover:text-[#c15b3e] transition">3. Datos Personales Recopilados</a></li>
+                            <li><a href="#finalidad" class="sidebar-link hover:text-[#c15b3e] transition">4. Finalidad del Tratamiento</a></li>
+                            <li><a href="#whatsapp" class="sidebar-link hover:text-[#c15b3e] transition">5. Uso de WhatsApp y Canales Digitales</a></li>
+                            <li><a href="#menoresPrivacidad" class="sidebar-link hover:text-[#c15b3e] transition">6. Menores de Edad</a></li>
+                            <li><a href="#derechos" class="sidebar-link hover:text-[#c15b3e] transition">7. Derechos del Titular</a></li>
+                            <li><a href="#seguridad" class="sidebar-link hover:text-[#c15b3e] transition">8. Seguridad de la Información</a></li>
+                            <li><a href="#modificaciones" class="sidebar-link hover:text-[#c15b3e] transition">9. Modificaciones</a></li>
+                        </ul>
+                    </li>
+                    <li class="mt-4">
+                        <a href="#terminos" class="sidebar-link hover:text-[#c15b3e] transition">TÉRMINOS Y CONDICIONES</a>
+                        <ul class="pl-4 mt-1 space-y-1 text-xs">
+                            <li><a href="#naturaleza" class="sidebar-link hover:text-[#c15b3e] transition">1. Naturaleza del Servicio</a></li>
+                            <li><a href="#aceptacion" class="sidebar-link hover:text-[#c15b3e] transition">2. Aceptación Contractual</a></li>
+                            <li><a href="#reservas" class="sidebar-link hover:text-[#c15b3e] transition">3. Reservas y Confirmación</a></li>
+                            <li><a href="#cancelacion" class="sidebar-link hover:text-[#c15b3e] transition">4. Política de Cancelación</a></li>
+                            <li><a href="#riesgos" class="sidebar-link hover:text-[#c15b3e] transition">5. Responsabilidad y Asunción de Riesgos</a></li>
+                            <li><a href="#menoresTerminos" class="sidebar-link hover:text-[#c15b3e] transition">6. Menores de Edad</a></li>
+                            <li><a href="#conducta" class="sidebar-link hover:text-[#c15b3e] transition">7. Conducta del Usuario</a></li>
+                            <li><a href="#propiedad" class="sidebar-link hover:text-[#c15b3e] transition">8. Propiedad Intelectual</a></li>
+                            <li><a href="#legislacion" class="sidebar-link hover:text-[#c15b3e] transition">9. Legislación y Jurisdicción</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </aside>
+    <!-- Main Content -->
+    <main class="md:w-3/4 md:pl-4 space-y-16">
+        <!-- POLÍTICA DE PRIVACIDAD -->
+        <section id="politica" data-aos="fade-up" class="bg-white/60 backdrop-blur-md p-6 rounded-lg shadow-lg">
+            <header>
+                <h1 class="text-3xl font-cinzel text-[#1a472a] mb-2">
+                    POLÍTICA DE PRIVACIDAD <i class="fas fa-lock text-[#c15b3e]"></i>
+                </h1>
+                <p class="font-playfair text-lg italic text-[#1a472a] mb-4">Suma Selva - Última actualización: 2026</p>
+                <hr class="border-t-2 border-[#c15b3e] my-4" />
+            </header>
+            <!-- 1. Identificación del Responsable -->
+            <article id="responsable" class="mb-6">
+                <h2 class="text-2xl font-cinzel text-[#1a472a] mb-2">
+                    <i class="fas fa-id-card me-2"></i>1. Identificación del Responsable
+                </h2>
+                <p>
+                    Suma Selva es una empresa especializada en ecoturismo y experiencias de naturaleza en el departamento de Putumayo, Colombia.
+                    <br /><br />
+                    Correo electrónico: <strong>sumaselvatravel@gmail.com</strong>
+                    <br />
+                    Teléfono / WhatsApp: <strong>+57 320 8465802</strong>
+                    <br />
+                    Dirección: <strong>Puerto Limón, Putumayo, Colombia</strong>
+                    <br /><br />
+                    Suma Selva actúa como Responsable del Tratamiento de los datos personales recolectados a través de su sitio web, redes sociales y canales oficiales de comunicación.
+                </p>
+            </article>
+            <!-- 2. Marco Normativo -->
+            <article id="normativo" class="mb-6">
+                <h2 class="text-2xl font-cinzel text-[#1a472a] mb-2">
+                    <i class="fas fa-balance-scale me-2"></i>2. Marco Normativo
+                </h2>
+                <p>
+                    El tratamiento de datos personales se realiza conforme a la Ley 1581 de 2012, el Decreto 1377 de 2013 y demás normas complementarias de la República de Colombia, así como principios internacionales de protección de datos aplicables a turistas extranjeros.
+                </p>
+            </article>
+            <!-- 3. Datos Personales Recopilados -->
+            <article id="datos" class="mb-6">
+                <h2 class="text-2xl font-cinzel text-[#1a472a] mb-2">3. Datos Personales Recopilados</h2>
+                <p>Podemos recopilar:</p>
+                <ul class="list-disc ml-6 mt-2">
+                    <li>Nombre completo</li>
+                    <li>Documento de identidad o pasaporte</li>
+                    <li>Nacionalidad</li>
+                    <li>Teléfono</li>
+                    <li>Correo electrónico</li>
+                    <li>Información de pago</li>
+                    <li>Información médica relevante</li>
+                    <li>Contacto de emergencia</li>
+                </ul>
+            </article>
+            <!-- 4. Finalidad del Tratamiento -->
+            <article id="finalidad" class="mb-6">
+                <h2 class="text-2xl font-cinzel text-[#1a472a] mb-2">
+                    <i class="fas fa-credit-card me-2"></i>4. Finalidad del Tratamiento
+                </h2>
+                <p>Los datos serán utilizados para:</p>
+                <ul class="list-disc ml-6 mt-2">
+                    <li>Gestionar reservas y servicios turísticos</li>
+                    <li>Procesar pagos nacionales o internacionales</li>
+                    <li>Garantizar la seguridad del viajero</li>
+                    <li>Cumplir obligaciones legales</li>
+                    <li>Brindar atención al cliente</li>
+                    <li>Enviar comunicaciones promocionales (previa autorización)</li>
+                </ul>
+            </article>
+            <!-- 5. Uso de WhatsApp y Canales Digitales -->
+            <article id="whatsapp" class="mb-6">
+                <h2 class="text-2xl font-cinzel text-[#1a472a] mb-2">
+                    <i class="fab fa-whatsapp me-2"></i>5. Uso de WhatsApp y Canales Digitales
+                </h2>
+                <p>
+                    Suma Selva dispone de un botón de contacto directo vía WhatsApp en su sitio web.
+                    <br /><br />
+                    Al iniciar comunicación mediante WhatsApp:
+                </p>
+                <ul class="list-disc ml-6 mt-2">
+                    <li>El usuario acepta voluntariamente compartir su número telefónico y datos suministrados durante la conversación.</li>
+                    <li>La información será utilizada exclusivamente para gestión de reservas, atención al cliente o envío de información relacionada con los servicios.</li>
+                    <li>Las conversaciones podrán ser conservadas como soporte comercial y de servicio.</li>
+                </ul>
+                <p class="mt-2">
+                    Suma Selva no se hace responsable por el tratamiento de datos realizado por plataformas externas como WhatsApp, las cuales operan bajo sus propias políticas de privacidad.
+                </p>
+            </article>
+            <!-- 6. Menores de Edad (Privacidad) -->
+            <article id="menoresPrivacidad" class="mb-6">
+                <h2 class="text-2xl font-cinzel text-[#1a472a] mb-2">6. Menores de Edad</h2>
+                <p>
+                    Los servicios de Suma Selva pueden ser contratados por menores de edad únicamente bajo las siguientes condiciones:
+                </p>
+                <ul class="list-disc ml-6 mt-2">
+                    <li>Deben estar acompañados por sus padres o representante legal.</li>
+                    <li>Se deberá presentar autorización expresa y escrita del representante legal.</li>
+                    <li>El adulto responsable asume la totalidad de responsabilidad sobre el menor durante la actividad.</li>
+                </ul>
+                <p class="mt-2">
+                    Suma Selva no recopila intencionalmente datos personales de menores sin autorización legal.
+                </p>
+            </article>
+            <!-- 7. Derechos del Titular -->
+            <article id="derechos" class="mb-6">
+                <h2 class="text-2xl font-cinzel text-[#1a472a] mb-2">7. Derechos del Titular</h2>
+                <p>El titular podrá:</p>
+                <ul class="list-disc ml-6 mt-2">
+                    <li>Conocer, actualizar y rectificar sus datos</li>
+                    <li>Solicitar prueba de autorización</li>
+                    <li>Revocar la autorización</li>
+                    <li>Solicitar la eliminación de sus datos</li>
+                </ul>
+                <p class="mt-2">
+                    Las solicitudes deben enviarse a: <strong>sumaselvatravel@gmail.com</strong>
+                </p>
+            </article>
+            <!-- 8. Seguridad de la Información -->
+            <article id="seguridad" class="mb-6">
+                <h2 class="text-2xl font-cinzel text-[#1a472a] mb-2">8. Seguridad de la Información</h2>
+                <p>
+                    Suma Selva implementa medidas técnicas, administrativas y organizacionales razonables para proteger la información contra pérdida, acceso no autorizado o uso indebido.
+                </p>
+            </article>
+            <!-- 9. Modificaciones -->
+            <article id="modificaciones">
+                <h2 class="text-2xl font-cinzel text-[#1a472a] mb-2">9. Modificaciones</h2>
+                <p>
+                    Suma Selva podrá actualizar esta Política en cualquier momento. Las modificaciones entrarán en vigor una vez publicadas en el sitio web oficial.
+                </p>
+            </article>
+        </section>
+        <!-- TÉRMINOS Y CONDICIONES -->
+        <section id="terminos" data-aos="fade-up" class="bg-white/60 backdrop-blur-md p-6 rounded-lg shadow-lg">
+            <header>
+                <h1 class="text-3xl font-cinzel text-[#1a472a] mb-2">
+                    TÉRMINOS Y CONDICIONES <i class="fas fa-gavel text-[#c15b3e]"></i>
+                </h1>
+                <p class="font-playfair text-lg italic text-[#1a472a] mb-4">Suma Selva - Última actualización: 2026</p>
+                <hr class="border-t-2 border-[#c15b3e] my-4" />
+            </header>
+            <!-- 1. Naturaleza del Servicio -->
+            <article id="naturaleza" class="mb-6">
+                <h2 class="text-2xl font-cinzel text-[#1a472a] mb-2">
+                    <i class="fas fa-leaf me-2"></i>1. Naturaleza del Servicio
+                </h2>
+                <p>
+                    Suma Selva es una empresa operadora de turismo ecológico especializada en experiencias de naturaleza en la región amazónica del Putumayo, Colombia.
+                </p>
+            </article>
+            <!-- 2. Aceptación Contractual -->
+            <article id="aceptacion" class="mb-6">
+                <h2 class="text-2xl font-cinzel text-[#1a472a] mb-2">
+                    <i class="fas fa-check me-2"></i>2. Aceptación Contractual
+                </h2>
+                <p>
+                    La contratación de cualquier servicio, ya sea mediante el sitio web, WhatsApp, redes sociales o cualquier canal digital oficial, constituye aceptación plena de los presentes Términos y Condiciones.
+                </p>
+            </article>
+            <!-- 3. Reservas y Confirmación -->
+            <article id="reservas" class="mb-6">
+                <h2 class="text-2xl font-cinzel text-[#1a472a] mb-2">
+                    <i class="fas fa-money-check-alt me-2"></i>3. Reservas y Confirmación
+                </h2>
+                <ul class="list-disc ml-6 mt-2">
+                    <li>La reserva se considera confirmada una vez recibido el pago acordado.</li>
+                    <li>Los precios están expresados en pesos colombianos (COP).</li>
+                    <li>Para clientes internacionales, podrán aplicarse conversiones de moneda según el método de pago utilizado.</li>
+                </ul>
+            </article>
+            <!-- 4. Política de Cancelación -->
+            <article id="cancelacion" class="mb-6">
+                <h2 class="text-2xl font-cinzel text-[#1a472a] mb-2">
+                    <i class="fas fa-ban me-2"></i>4. Política de Cancelación
+                </h2>
+                <ul class="list-disc ml-6 mt-2">
+                    <li>Cancelaciones con más de 7 días de anticipación: reembolso del 80%.</li>
+                    <li>Cancelaciones con menos de 7 días: no reembolsable.</li>
+                    <li>En caso de fuerza mayor, condiciones climáticas extremas o restricciones ambientales, la actividad podrá reprogramarse.</li>
+                </ul>
+            </article>
+            <!-- 5. Responsabilidad y Asunción de Riesgos -->
+            <article id="riesgos" class="mb-6">
+                <h2 class="text-2xl font-cinzel text-[#1a472a] mb-2">
+                    <i class="fas fa-exclamation-triangle me-2"></i>5. Responsabilidad y Asunción de Riesgos
+                </h2>
+                <p>
+                    El usuario reconoce que las actividades en entornos naturales implican riesgos inherentes como:
+                </p>
+                <ul class="list-disc ml-6 mt-2">
+                    <li>Terreno irregular</li>
+                    <li>Condiciones climáticas variables</li>
+                    <li>Presencia de fauna silvestre</li>
+                </ul>
+                <p class="mt-2">
+                    Al contratar el servicio, el cliente declara estar en condiciones físicas aptas para participar y acepta los riesgos propios de la actividad.
+                </p>
+            </article>
+            <!-- 6. Menores de Edad -->
+            <article id="menoresTerminos" class="mb-6">
+                <h2 class="text-2xl font-cinzel text-[#1a472a] mb-2">
+                    <i class="fas fa-child me-2"></i>6. Menores de Edad
+                </h2>
+                <p>
+                    Los menores deberán estar acompañados por un adulto responsable durante toda la experiencia.
+                    <br /><br />
+                    El representante legal asume responsabilidad total por el menor y declara que el mismo se encuentra apto para la actividad contratada.
+                </p>
+            </article>
+            <!-- 7. Conducta del Usuario -->
+            <article id="conducta" class="mb-6">
+                <h2 class="text-2xl font-cinzel text-[#1a472a] mb-2">
+                    <i class="fas fa-handshake me-2"></i>7. Conducta del Usuario
+                </h2>
+                <p>El cliente se compromete a:</p>
+                <ul class="list-disc ml-6 mt-2">
+                    <li>Respetar las normas ambientales</li>
+                    <li>Seguir instrucciones del guía</li>
+                    <li>Respetar comunidades locales</li>
+                    <li>No realizar actividades que pongan en riesgo la seguridad del grupo</li>
+                </ul>
+                <p class="mt-2">
+                    Suma Selva podrá cancelar la participación de cualquier persona que incumpla estas normas sin derecho a reembolso.
+                </p>
+            </article>
+            <!-- 8. Propiedad Intelectual -->
+            <article id="propiedad" class="mb-6">
+                <h2 class="text-2xl font-cinzel text-[#1a472a] mb-2">
+                    <i class="fas fa-copyright me-2"></i>8. Propiedad Intelectual
+                </h2>
+                <p>
+                    El contenido del sitio web, marca, logotipo, fotografías y material audiovisual son propiedad exclusiva de Suma Selva y están protegidos por la legislación colombiana e internacional.
+                </p>
+            </article>
+            <!-- 9. Legislación y Jurisdicción -->
+            <article id="legislacion">
+                <h2 class="text-2xl font-cinzel text-[#1a472a] mb-2">
+                    <i class="fas fa-gavel me-2"></i>9. Legislación y Jurisdicción
+                </h2>
+                <p>
+                    Estos Términos se rigen por las leyes de la República de Colombia.
+                    <br /><br />
+                    Cualquier controversia será resuelta ante las autoridades competentes en Colombia.
+                </p>
+            </article>
+        </section>
+    </main>
+</div>
+<!-- Back to Top Button -->
+<button id="backToTop" class="fixed bottom-5 right-5 hidden bg-[#c15b3e] text-white p-3 rounded-full shadow-lg hover:bg-[#a84130] transition">
+    <i class="fas fa-arrow-up"></i>
+</button>
+<!-- Scripts -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    // Initialize AOS
+    AOS.init({
+        duration: 1000,
+        once: true
+    });
+    // Back to Top Button: show after scrolling 400px
+    const backToTopButton = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 400) {
+            backToTopButton.classList.remove("hidden");
+        } else {
+            backToTopButton.classList.add("hidden");
+        }
+    });
+    backToTopButton.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    // Intersection Observer for Sidebar Active State:
+    const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.6
+    };
+    // Get all sections (articles and sections with id attributes for main landmarks)
+    const sections = document.querySelectorAll("section, article[id]");
+    const sidebarLinks = document.querySelectorAll(".sidebar-link");
+    const intersectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Remove active class from all links first
+                sidebarLinks.forEach(link => link.classList.remove("text-[#c15b3e]"));
+                // Find the corresponding sidebar link using href attribute
+                let id = entry.target.id;
+                let activeLink = document.querySelector(`.sidebar-link[href="#${id}"]`);
+                if (activeLink) {
+                    activeLink.classList.add("text-[#c15b3e]");
+                }
+            }
+        });
+    }, observerOptions);
+    sections.forEach(section => {
+        if (section.id) {
+            intersectionObserver.observe(section);
+        }
+    });
+</script>
+</body>
+</html>

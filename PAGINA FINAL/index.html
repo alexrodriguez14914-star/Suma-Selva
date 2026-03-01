@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suma Selva - Operadora Turística Putumayo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&family=Cinzel:wght@400;700;900&display=swap');
+
+        :root {
+            --color-selva: #1a472a;
+            --color-hueso: #fdfcf0; /* Crema suave */
+            --color-terracota: #c15b3e;
+            --color-vibrante: #10b981;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            background-color: var(--color-hueso);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-cinzel { font-family: 'Cinzel', serif; }
+
+        .text-selva { color: var(--color-selva); }
+        .bg-selva { background-color: var(--color-selva); }
+        .text-terracota { color: var(--color-terracota); }
+        .bg-terracota { background-color: var(--color-terracota); }
+
+        /* Global Spacing */
+        section {
+            padding-top: 100px;
+            padding-bottom: 100px;
+        }
+
+        /* Global Border Radius */
+        .rounded-2xl, .rounded-xl, .tour-card-premium, .video-container, .bg-white\/5, .interactive-card {
+            border-radius: 20px !important;
+        }
+
+        /* Navbar Transitions & Glassmorphism */
+        nav {
+            transition: all 0.4s ease;
+        }
+        .navbar-scrolled {
+            background-color: rgba(26, 71, 42, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            padding-top: 0.75rem !important;
+            padding-bottom: 0.75rem !important;
+        }
+
+        /* Hero Section with Swiper */
+        .hero-section {
+            height: 100vh;
+            position: relative;
+        }
+        .hero-swiper {
+            width: 100%;
+            height: 100%;
+            min-height: 500px;
+        }
+        @media (max-width: 768px) {
+            .hero-swiper {
+                min-height: 300px;
+            }
+        }
+        .hero-swiper .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        .hero-overlay {
+            background: rgba(0, 0, 0, 0.3); /* 30% opacity overlay */
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+        }
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            text-align: center;
+            color: white;
+            width: 100%;
+        }
+
+        /* Premium Tour Cards (Immersion Style) */
+        .tour-card-premium {
+            position: relative;
+            height: 550px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .tour-card-premium:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 30px -5px rgba(0, 0, 0, 0.3);
+        }
+        .tour-card-premium img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.8s ease, filter 0.5s ease;
+        }
+        .tour-card-premium:hover img {
+            transform: scale(1.05); /* 5% Zoom */
+            filter: brightness(1.1);
+        }
+        .tour-overlay-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 40%, transparent 100%);
+            opacity: 1;
+        }
+        .tour-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2.5rem;
+            transform: translateY(10px);
+            transition: transform 0.5s ease;
+        }
+        .tour-card-premium:hover .tour-content {
+            transform: translateY(0);
+        }
+
+        /* Vibrant Button */
+        .tour-btn-vibrant {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--color-vibrante);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px; /* Pill style */
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+        .tour-btn-vibrant:hover {
+            background-color: #34d399; /* Lighter green on hover */
+            transform: scale(1.05); /* Grow slightly */
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6); /* Intensify shadow */
+        }
+
+        .luxury-tag {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+            color: var(--color-selva);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            z-index: 20;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Interactive Cards (Destino) - Enhanced Animations */
+        .interactive-card {
+            background: linear-gradient(to bottom, #000000, #0a1a0a);
+            border: 1px solid rgba(16, 185, 129, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy transition */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .interactive-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-vibrante);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); /* Prominent shadow */
+        }
+        .interactive-card i {
+            color: var(--color-vibrante);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .interactive-card:hover i {
+            transform: scale(1.15); /* Scale up */
+            text-shadow: 0 0 15px rgba(16, 185, 129, 0.6); /* Glow */
+        }
+
+        /* Video Section */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8); /* Deep shadow */
+            border: 1px solid rgba(255,255,255,0.1); /* Subtle border */
+        }
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        @media (max-width: 768px) {
+            .video-container {
+                border-radius: 0 !important;
+                border-left: none;
+                border-right: none;
+            }
+        }
+
+        /* Typography */
+        .drop-cap::first-letter {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            float: left;
+            line-height: 0.8;
+            margin-right: 0.5rem;
+            color: var(--color-selva);
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Carousel Animation */
+        /* Carousel Animation - Rueda Infinita */
+        @keyframes scroll-infinite {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .alliance-track {
+            display: flex;
+            width: max-content; /* Permite que el contenido se extienda según el tamaño de los logos */
+            animation: scroll-infinite 30s linear infinite;
+        }
+
+        /* Pausa el carrusel cuando pasas el mouse */
+        .alliance-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Swiper Customization */
+        .swiper-button-next, .swiper-button-prev {
+            color: white;
+            background: rgba(0,0,0,0.3);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            backdrop-filter: blur(4px);
+            opacity: 0; /* Hidden by default */
+            transition: opacity 0.3s ease;
+        }
+        .swiper:hover .swiper-button-next, .swiper:hover .swiper-button-prev {
+            opacity: 1; /* Show on hover */
+        }
+        .swiper-button-next:after, .swiper-button-prev:after {
+            font-size: 1.2rem;
+        }
+
+
+        .swiper-pagination-bullet {
+            background: white;
+            opacity: 0.5;
+        }
+        .swiper-pagination-bullet-active {
+            background: var(--color-terracota);
+            opacity: 1;
+        }
+
+        /* WhatsApp Button with Pulse */
+        @keyframes pulse-custom {
+            0%, 80% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            85% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            90% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+            95% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            animation: pulse-custom 10s infinite;
+        }
+        .whatsapp-float:hover {
+            background-color: #20ba5a;
+            animation: none;
+            transform: scale(1.1);
+        }
+        .whatsapp-tooltip {
+            position: absolute;
+            bottom: 100%; /* Position above the button */
+            right: 0;
+            margin-bottom: 15px; /* Spacing */
+            background-color: #ffffff;
+            color: #000000;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 9999;
+        }
+        .whatsapp-float:hover .whatsapp-tooltip {
+            opacity: 1;
+        }
+
+        /* About Us Enhancements */
+        .about-icon-box {
+            transition: all 0.3s ease;
+        }
+        .about-icon-box:hover {
+            transform: translateY(-5px);
+        }
+        .about-icon-box:hover i {
+            color: var(--color-terracota);
+            text-shadow: 0 0 10px rgba(193, 91, 62, 0.5); /* Glow effect */
+        }
+        .organic-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--color-selva), transparent);
+            margin-top: 4rem;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HERO SECTION & PREMIUM NAVBAR -->
+    <header class="hero-section">
+        <nav id="navbar" class="fixed w-full z-50 px-6 py-4 text-white border-b border-white/10 transition-all duration-300">
+            <div class="w-full flex justify-between items-center relative px-10">
+
+                <!-- Branding (Left) -->
+                <div class="flex items-center gap-4 z-50">
+                    <img src="7. QUIENES SOMOS/logo.webp" alt="Logo" class="h-24 w-auto brightness-0 invert">
+                    <div class="flex flex-col">
+                        <span class="font-cinzel text-2xl font-black tracking-[0.2em] leading-none">SUMA</span>
+                        <span class="font-cinzel text-base font-bold tracking-[0.35em] leading-none">SELVA</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Links (Center) -->
+                <div class="hidden md:flex flex-grow justify-center space-x-8 lg:space-x-12 text-sm lg:text-lg tracking-widest font-bold">
+                    <a href="index.html" class="hover:text-terracota transition duration-300 relative group">
+                        HOME
+                        <span class="absolute -bottom-2 left-0 w-0 h-0.5 bg-terracota transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#tours" class="hover:text-terracota transition duration-300 relative group">
+                        TOURS
+                        <span class="absolute -bottom-2 left-0 w-0 h-0.5 bg-terracota transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#nosotros" class="hover:text-terracota transition duration-300 relative group">
+                        NOSOTROS
+                        <span class="absolute -bottom-2 left-0 w-0 h-0.5 bg-terracota transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="8.%20CARRUSEL%20DE%20ALIANZAS/aliados/aliados.html" class="hover:text-terracota transition duration-300 relative group">
+                        ALIADOS
+                        <span class="absolute -bottom-2 left-0 w-0 h-0.5 bg-terracota transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#contacto" class="hover:text-terracota transition duration-300 relative group">
+                        CONTACTO
+                        <span class="absolute -bottom-2 left-0 w-0 h-0.5 bg-terracota transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </div>
+
+                <!-- Right Side Items -->
+                <div class="flex items-center gap-8">
+                    <!-- Fondo Emprender Logo (Desktop) -->
+                    <div class="hidden md:block">
+                        <a href="https://www.sena.edu.co/es-co/trabajo/Paginas/fondo-emprender.aspx" target="_blank" rel="noopener noreferrer">
+                            <img src="1. HERO SECTION/SENA FONDO E-01.webp"
+                                 alt="Sena Fondo Emprender"
+                                 class="h-20 w-auto opacity-90 hover:opacity-100 transition-opacity brightness-0 invert">
+                        </a>
+                    </div>
+                    <!-- Mobile Menu Button -->
+                    <button id="btn-menu-movil" class="md:hidden text-3xl z-50 transition-transform duration-300"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Container -->
+            <div id="menu-principal" class="absolute top-full left-0 w-full bg-[#1a472a] z-50 flex flex-col shadow-xl border-t border-white/10 transition-all duration-500 ease-in-out origin-top transform scale-y-0 opacity-0">
+                <a href="index.html" class="block w-full py-5 px-8 text-white text-lg font-serif tracking-widest border-b border-white/10 hover:bg-black/20 hover:text-terracota hover:pl-10 transition-all duration-300">HOME</a>
+                <a href="#tours" class="block w-full py-5 px-8 text-white text-lg font-serif tracking-widest border-b border-white/10 hover:bg-black/20 hover:text-terracota hover:pl-10 transition-all duration-300">TOURS</a>
+                <a href="#nosotros" class="block w-full py-5 px-8 text-white text-lg font-serif tracking-widest border-b border-white/10 hover:bg-black/20 hover:text-terracota hover:pl-10 transition-all duration-300">NOSOTROS</a>
+                <a href="8. CARRUSEL DE ALIANZAS/aliados/aliados.html" class="block w-full py-5 px-8 text-white text-lg font-serif tracking-widest border-b border-white/10 hover:bg-black/20 hover:text-terracota hover:pl-10 transition-all duration-300">ALIADOS</a>
+                <a href="#contacto" class="block w-full py-5 px-8 text-white text-lg font-serif tracking-widest border-b border-white/10 hover:bg-black/20 hover:text-terracota hover:pl-10 transition-all duration-300">CONTACTO</a>
+            </div>
+        </nav>
+
+        <div class="swiper hero-swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide" data-swiper-parallax="50%">
+                    <video class="w-full h-full object-cover" autoplay loop muted playsinline>
+                        <source src="1. HERO SECTION/portada video.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="swiper-slide" data-swiper-parallax="50%"><img src="1. HERO SECTION/DJI_0945.webp" alt="Hero 1"></div>
+                <div class="swiper-slide" data-swiper-parallax="50%"><img src="1. HERO SECTION/DSC07140.webp" alt="Hero 2"></div>
+
+            </div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content container mx-auto px-6">
+            <h1 class="text-5xl md:text-7xl mb-6 reveal active">Descubre el Putumayo</h1>
+            <p class="text-xl md:text-2xl font-light max-w-2xl mx-auto reveal active" style="transition-delay: 0.2s;">Donde los Andes abrazan la Amazonía</p>
+            <a href="#tours" class="mt-8 inline-block px-8 py-3 border border-white hover:bg-white hover:text-[#1a472a] transition duration-300 uppercase tracking-widest text-sm reveal active" style="transition-delay: 0.4s;">Explorar Experiencias</a>
+        </div>
+    </header>
+
+    <!-- 2. OFERTA DE TOURS (STATIC HERO CARDS) -->
+    <section id="tours" class="container mx-auto px-6 reveal">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl text-selva mb-4">Nuestras Experiencias</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Sumérgete en la naturaleza virgen con nuestros tours exclusivos.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Tour 1: IAKU -->
+            <div class="tour-card-premium group">
+                <div class="luxury-tag">MÁS VENDIDO</div>
+                <img src="2.TOURS/fotos%20tours/portada%20iaku.webp" alt="Selva IAKU" class="w-full h-full object-cover">
+                <div class="tour-overlay-gradient"></div>
+                <div class="tour-content">
+                    <h3 class="text-4xl font-serif text-white mb-2 leading-tight">Selva<br>Iaku</h3>
+                    <p class="text-gray-200 text-sm mb-6 font-light opacity-90">Conexión profunda con el agua y la selva ancestral.</p>
+                    <a href="iaku.html" class="tour-btn-vibrant">
+                        VER EXPEDICIÓN <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tour 2: LIMON -->
+            <div class="tour-card-premium group">
+                <div class="luxury-tag">EXPERIENCIA ÚNICA</div>
+                <img src="2.TOURS/fotos%20tours/portada%20limon.webp" alt="Selva Ancestral Puerto Limón" class="w-full h-full object-cover" style="object-position: center 20%;">
+                <div class="tour-overlay-gradient"></div>
+                <div class="tour-content">
+                    <h3 class="text-4xl font-serif text-white mb-2 leading-tight">Selva Ancestral<br>Puerto Limón</h3>
+                    <p class="text-gray-200 text-sm mb-6 font-light opacity-90">Encuentro de culturas en el corazón del río Caquetá.</p>
+                    <a href="limon.html" class="tour-btn-vibrant">
+                        VER EXPEDICIÓN <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tour 3: CASCADA INGA -->
+            <div class="tour-card-premium group">
+                <div class="luxury-tag">AVENTURA TOTAL</div>
+                <img src="2.TOURS/fotos%20tours/inga%2013.webp" alt="Selva Ancestral Cascada Inga" class="w-full h-full object-cover">
+                <div class="tour-overlay-gradient"></div>
+                <div class="tour-content">
+                    <h3 class="text-4xl font-serif text-white mb-2 leading-tight">Selva Ancestral<br>Inga</h3>
+                    <p class="text-gray-200 text-sm mb-6 font-light opacity-90">Majestuosidad natural y senderos inexplorados.</p>
+                    <a href="inga.html" class="tour-btn-vibrant">
+                        VER EXPEDICIÓN <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. NOSOTROS (REVERTED TO LEFT LOGO LAYOUT) -->
+    <section id="nosotros" class="reveal" style="background-color: #f9f9f9;">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <!-- Logo & Branding (Left) -->
+                <div class="md:w-1/3 flex flex-col items-center">
+                    <img src="7. QUIENES SOMOS/logo.webp" alt="Suma Selva Logo" class="w-56 md:w-72 opacity-90 hover:opacity-100 transition duration-500 mb-6">
+                    <div class="text-center">
+                        <h3 class="font-cinzel text-2xl text-selva font-bold">SUMA SELVA TRAVEL</h3>
+                        <p class="text-gray-400 text-sm tracking-widest">PUTUMAYO, COLOMBIA</p>
+                    </div>
+                </div>
+
+                <!-- Content Panel (Right) -->
+                <div class="md:w-2/3">
+                    <h2 class="text-4xl text-selva mb-8 border-b-2 border-terracota inline-block pb-2">Sobre Nosotros</h2>
+
+                    <!-- Story -->
+                    <div class="mb-10 relative">
+                        <p class="text-gray-700 leading-relaxed text-lg font-serif italic relative z-10">
+                            "Nacimos de la tierra y el río. Suma Selva no es solo una empresa, es un puente entre el viajero y la sabiduría milenaria de nuestras comunidades. Cada paso que das con nosotros honra la vida y protege nuestro hogar."
+                        </p>
+                    </div>
+
+                    <!-- Mission & Vision -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-10">
+                        <div>
+                            <h3 class="text-xl font-bold text-selva mb-4 font-serif">Misión</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                Conectar viajeros con el territorio y la sabiduría ancestral de las comunidades indígenas, promoviendo un turismo que honra la vida.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-selva mb-4 font-serif">Visión</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                Ser el referente principal de turismo responsable y regenerativo en la Amazonía colombiana para el año 2030.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Esencia Ancestral (Icons) -->
+                    <div class="grid grid-cols-3 gap-4 border-t border-gray-200 pt-8">
+                        <div class="text-center about-icon-box cursor-pointer">
+                            <i class="fas fa-leaf text-3xl text-selva mb-2 transition-colors"></i>
+                            <h5 class="font-bold text-sm text-gray-800">Conexión</h5>
+                            <p class="text-xs text-gray-500 mt-1">Con la naturaleza pura</p>
+                        </div>
+                        <div class="text-center about-icon-box cursor-pointer">
+                            <i class="fas fa-hands-helping text-3xl text-selva mb-2 transition-colors"></i>
+                            <h5 class="font-bold text-sm text-gray-800">Respeto</h5>
+                            <p class="text-xs text-gray-500 mt-1">Por la cultura local</p>
+                        </div>
+                        <div class="text-center about-icon-box cursor-pointer">
+                            <i class="fas fa-brain text-3xl text-selva mb-2 transition-colors"></i>
+                            <h5 class="font-bold text-sm text-gray-800">Sabiduría</h5>
+                            <p class="text-xs text-gray-500 mt-1">Ancestral compartida</p>
+                        </div>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <div class="mt-8 text-center md:text-left">
+                        <a href="#contacto" class="inline-block bg-selva text-white px-6 py-3 rounded-full text-sm font-bold tracking-widest hover:bg-emerald-800 transition shadow-lg hover:shadow-emerald-500/30">
+                            CONOCE A NUESTRA FAMILIA
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. DESTINO PUTUMAYO (UPDATED) -->
+    <section id="destino" class="bg-[#F8F9FA] py-20 reveal relative">
+        <div class="container mx-auto px-6">
+
+            <div class="text-center mb-16" data-aos="fade-down">
+                <h2 class="text-4xl md:text-5xl font-serif text-[#051a0c] mb-4">¿Por qué viajar con nosotros?</h2>
+                <div class="w-24 h-1 bg-vibrante mx-auto rounded-full"></div>
+                <p class="mt-6 text-[#051a0c] font-medium max-w-2xl mx-auto opacity-80">
+                    Más que un tour, te ofrecemos una conexión real con la esencia del Amazonas y sus raíces ancestrales.
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12 items-start">
+
+                <div class="w-full lg:w-3/5 order-2 lg:order-1">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                        <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-500 group" data-aos="fade-up">
+                            <div class="mb-5 w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center group-hover:bg-vibrante transition-colors duration-500">
+                                <i class="fas fa-heart text-2xl text-vibrante group-hover:text-white transition-transform duration-300 group-hover:scale-110"></i>
+                            </div>
+                            <h4 class="text-xl font-serif font-bold mb-3 text-[#051a0c]">Sabiduría Ancestral</h4>
+                            <p class="text-sm font-medium text-[#051a0c]/90 leading-relaxed">
+                                Camina de la mano de comunidades Inga y líderes de Puerto Limón. Aprende a ver el mundo a través de ojos milenarios.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-500 group" data-aos="fade-up" data-aos-delay="100">
+                            <div class="mb-5 w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center group-hover:bg-vibrante transition-colors duration-500">
+                                <i class="fas fa-dove text-2xl text-vibrante group-hover:text-white transition-transform duration-300 group-hover:scale-110"></i>
+                            </div>
+                            <h4 class="text-xl font-serif font-bold mb-3 text-[#051a0c]">Santuario de Vida</h4>
+                            <p class="text-sm font-medium text-[#051a0c]/90 leading-relaxed">
+                                La vida surge a través de las aguas del río Caquetá, convirtiéndose en un refugio donde la biodiversidad se manifiesta pura.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-500 group" data-aos="fade-up" data-aos-delay="200">
+                            <div class="mb-5 w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center group-hover:bg-vibrante transition-colors duration-500">
+                                <i class="fas fa-tint text-2xl text-vibrante group-hover:text-white transition-transform duration-300 group-hover:scale-110"></i>
+                            </div>
+                            <h4 class="text-xl font-serif font-bold mb-3 text-[#051a0c]">Sanación Natural</h4>
+                            <p class="text-sm font-medium text-[#051a0c]/90 leading-relaxed">
+                                Nuestras cascadas son espacios de limpieza espiritual. El sonido del agua te devuelve la paz que la ciudad te roba.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-500 group" data-aos="fade-up" data-aos-delay="300">
+                            <div class="mb-5 w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center group-hover:bg-vibrante transition-colors duration-500">
+                                <i class="fas fa-leaf text-2xl text-vibrante group-hover:text-white transition-transform duration-300 group-hover:scale-110"></i>
+                            </div>
+                            <h4 class="text-xl font-serif font-bold mb-3 text-[#051a0c]">Impacto Real</h4>
+                            <p class="text-sm font-medium text-[#051a0c]/90 leading-relaxed">
+                                Al elegirnos, apoyas directamente la economía de Puerto Limón y la preservación de nuestra cultura ancestral.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-500 group md:col-span-2" data-aos="fade-up" data-aos-delay="400">
+                            <div class="flex flex-col md:flex-row md:items-center gap-6">
+                                <div class="flex-shrink-0 w-16 h-16 bg-green-50 rounded-2xl flex items-center justify-center group-hover:bg-vibrante transition-colors duration-500">
+                                    <i class="fas fa-hiking text-3xl text-vibrante group-hover:text-white transition-transform duration-300 group-hover:scale-110"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-serif font-bold mb-2 text-[#051a0c]">Aventura en Puerto Limón</h4>
+                                    <p class="text-sm font-medium text-[#051a0c]/90 leading-relaxed">
+                                        Renueva tu espíritu en las cascadas El Paujil y La Honda. Vive el tubing en el río Caquetá: pura adrenalina y libertad.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-2/5 order-1 lg:order-2 sticky top-24">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Puerto+Limon+Putumayo" target="_blank" rel="noopener noreferrer" class="block group">
+                        <div class="relative overflow-hidden rounded-3xl shadow-2xl">
+                            <img src="3.PORQUE VISITAR PUTUMAYO/mapa putumayo.webp" alt="Mapa Putumayo" class="w-full transform group-hover:scale-105 transition duration-700">
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500 flex items-center justify-center">
+                            <span class="bg-white/95 text-[#051a0c] px-6 py-3 rounded-full font-bold text-sm opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 shadow-xl">
+                                <i class="fas fa-map-marker-alt mr-2"></i> EXPLORAR UBICACIÓN
+                            </span>
+                            </div>
+                        </div>
+                    </a>
+                    <p class="text-center mt-6 text-[#051a0c] text-sm italic font-light opacity-70">Haz clic en el mapa para descubrir Puerto Limón</p>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-24" data-aos="zoom-in">
+                <p class="font-serif italic text-3xl md:text-4xl text-[#051a0c]">"No vienes solo a conocer la selva, vienes a recordarte que eres parte de ella"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. LA SELVA DE COLOMBIA -->
+    <section class="bg-selva text-white reveal">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row-reverse items-center gap-16">
+            <div class="md:w-1/2">
+                <img src="4. SELVA DE COLOMBIA/DJI_0028.webp" alt="Selva Colombiana" class="w-full rounded-2xl shadow-2xl border-4 border-white/10 transform hover:translate-y-[-10px] transition duration-500">
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="font-cinzel text-5xl md:text-6xl font-black tracking-[0.2em] text-white mb-2">SUMA SELVA</h2>
+                <h3 class="font-serif text-3xl md:text-4xl text-terracota mb-6">El Latido Vital de la Amazonía</h3>
+                <p class="mb-6 font-light leading-relaxed text-xl">
+                    Para las poblaciones amazónicas, la selva no es solo un entorno; es su hogar, su farmacia y su libro sagrado. En este reino de agua y sombra, la biodiversidad se entrelaza con la identidad de las culturas Inga y Afro, quienes han custodiado por siglos el equilibrio de este ecosistema vital para el mundo.
+                </p>
+                <p class="font-light leading-relaxed text-xl">
+                    Sumergirte en el Corazón Esmeralda es entender que cada cascada y cada sendero cuentan una historia de resistencia y vida. En Suma Selva, te invitamos a cruzar el umbral hacia lo auténtico, reconociendo que al proteger este pulmón del mundo, no solo preservamos la naturaleza, sino la sabiduría ancestral que nos enseña a vivir en verdadera armonía.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- 5. VIDEO EXPERIENCIA -->
+    <section class="bg-[#121212] reveal py-16">
+        <div class="w-full md:container md:mx-auto md:px-6 flex flex-col items-center">
+            <div class="text-center mb-12 px-6">
+                <h2 class="text-4xl text-white mb-2">Vive la Experiencia</h2>
+                <p class="text-gray-400">Un adelanto de lo que te espera en el Putumayo</p>
+            </div>
+
+            <div class="video-container w-full md:w-[85%] px-4">
+                <div id="video-facade" class="relative aspect-video rounded-2xl overflow-hidden shadow-2xl cursor-pointer group bg-black">
+
+                    <img src="5. SECCION DE VIDEO DE LA SELVA COLOMBIANA/portada video.webp"
+                         alt="Portada Video Putumayo"
+                         class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-20 h-20 bg-green-600/90 rounded-full flex items-center justify-center shadow-lg transform transition-all duration-300 group-hover:scale-110">
+                            <svg class="w-10 h-10 text-white ml-1" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M4.5 2.691l12.272 7.309L4.5 17.309V2.691z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('video-facade').addEventListener('click', function() {
+            const videoId = '0CAOPbcdivw'; // Tu ID de YouTube detectado
+            const iframe = document.createElement('iframe');
+
+            iframe.setAttribute('class', 'absolute top-0 left-0 w-full h-full');
+            // Autoplay=1 para que inicie inmediatamente al dar clic
+            iframe.setAttribute('src', `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`);
+            iframe.setAttribute('frameborder', '0');
+            iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+            iframe.setAttribute('allowfullscreen', '1');
+
+            this.innerHTML = ''; // Elimina la imagen y el botón
+            this.appendChild(iframe); // Inserta el reproductor de YouTube
+        });
+    </script>
+
+    <!-- 8. ALIANZAS -->
+    <section class="bg-gray-50 overflow-hidden py-20">
+        <div class="container mx-auto px-6 mb-12 text-center">
+            <h3 class="text-2xl text-gray-800 uppercase tracking-[0.3em] font-cinzel font-bold">
+                Nuestros Aliados
+            </h3>
+            <div class="h-0.5 w-16 bg-gray-300 mx-auto mt-4"></div>
+        </div>
+
+        <div class="relative w-full overflow-hidden">
+            <div class="alliance-track flex items-center">
+
+                <div class="flex-shrink-0 flex items-center">
+                    <div class="w-72 mx-12">
+                        <a href="8. CARRUSEL DE ALIANZAS/aliados/aliados.html" class="block cursor-pointer">
+                            <img src="8. CARRUSEL DE ALIANZAS/certificaciones/alianza 1.webp" class="h-32 w-auto mx-auto object-contain transition-transform duration-300 hover:scale-110">
+                        </a>
+                    </div>
+                    <div class="w-72 mx-12">
+                        <a href="8. CARRUSEL DE ALIANZAS/aliados/aliados.html" class="block cursor-pointer">
+                            <img src="8. CARRUSEL DE ALIANZAS/certificaciones/alianza 2.webp" class="h-32 w-auto mx-auto object-contain transition-transform duration-300 hover:scale-110">
+                        </a>
+                    </div>
+                    <div class="w-72 mx-12">
+                        <a href="8. CARRUSEL DE ALIANZAS/aliados/aliados.html" class="block cursor-pointer">
+                            <img src="8. CARRUSEL DE ALIANZAS/certificaciones/alianza%203.webp" class="h-32 w-auto mx-auto object-contain transition-transform duration-300 hover:scale-110">
+                        </a>
+                    </div>
+                    <div class="w-72 mx-12">
+                        <a href="8. CARRUSEL DE ALIANZAS/aliados/aliados.html" class="block cursor-pointer">
+                            <img src="8. CARRUSEL DE ALIANZAS/certificaciones/alianza 5.webp" class="h-32 w-auto mx-auto object-contain transition-transform duration-300 hover:scale-110">
+                        </a>
+                    </div>
+                    <div class="w-72 mx-12">
+                        <a href="8. CARRUSEL DE ALIANZAS/aliados/aliados.html" class="block cursor-pointer">
+                            <img src="8. CARRUSEL DE ALIANZAS/certificaciones/alianza 6.webp" class="h-32 w-auto mx-auto object-contain transition-transform duration-300 hover:scale-110">
+                        </a>
+                    </div>
+                    <div class="w-72 mx-12">
+                        <a href="8. CARRUSEL DE ALIANZAS/aliados/aliados.html" class="block cursor-pointer">
+                            <img src="8. CARRUSEL DE ALIANZAS/certificaciones/alianza 7.webp" class="h-32 w-auto mx-auto object-contain transition-transform duration-300 hover:scale-110">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex-shrink-0 flex items-center">
+                    <div class="w-72 mx-12">
+                        <a href="8. CARRUSEL DE ALIANZAS/aliados/aliados.html" class="block cursor-pointer">
+                            <img src="8. CARRUSEL DE ALIANZAS/certificaciones/alianza 1.webp" class="h-32 w-auto mx-auto object-contain transition-transform duration-300 hover:scale-110">
+                        </a>
+                    </div>
+                    <div class="w-72 mx-12">
+                        <a href="8. CARRUSEL DE ALIANZAS/aliados/aliados.html" class="block cursor-pointer">
+                            <img src="8. CARRUSEL DE ALIANZAS/certificaciones/alianza 2.webp" class="h-32 w-auto mx-auto object-contain transition-transform duration-300 hover:scale-110">
+                        </a>
+                    </div>
+                    <div class="w-72 mx-12">
+                        <a href="8. CARRUSEL DE ALIANZAS/aliados/aliados.html" class="block cursor-pointer">
+                            <img src="8. CARRUSEL DE ALIANZAS/certificaciones/alianza%203.webp" class="h-32 w-auto mx-auto object-contain transition-transform duration-300 hover:scale-110">
+                        </a>
+                    </div>
+                    <div class="w-72 mx-12">
+                        <a href="8. CARRUSEL DE ALIANZAS/aliados/aliados.html" class="block cursor-pointer">
+                            <img src="8. CARRUSEL DE ALIANZAS/certificaciones/alianza 4.webp" class="h-32 w-auto mx-auto object-contain transition-transform duration-300 hover:scale-110">
+                        </a>
+                    </div>
+                    <div class="w-72 mx-12">
+                        <a href="8. CARRUSEL DE ALIANZAS/aliados/aliados.html" class="block cursor-pointer">
+                            <img src="8. CARRUSEL DE ALIANZAS/certificaciones/alianza 5.webp" class="h-32 w-auto mx-auto object-contain transition-transform duration-300 hover:scale-110">
+                        </a>
+                    </div>
+                    <div class="w-72 mx-12">
+                        <a href="8. CARRUSEL DE ALIANZAS/aliados/aliados.html" class="block cursor-pointer">
+                            <img src="8. CARRUSEL DE ALIANZAS/certificaciones/alianza 6.webp" class="h-32 w-auto mx-auto object-contain transition-transform duration-300 hover:scale-110">
+                        </a>
+                    </div>
+                    <div class="w-72 mx-12">
+                        <a href="8. CARRUSEL DE ALIANZAS/aliados/aliados.html" class="block cursor-pointer">
+                            <img src="8. CARRUSEL DE ALIANZAS/certificaciones/alianza 7.webp" class="h-32 w-auto mx-auto object-contain transition-transform duration-300 hover:scale-110">
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SOCIAL PROOF (REVIEWS) -->
+    <section class="bg-[#F9F9F9] reveal">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl text-selva mb-2">Historias de nuestros viajeros</h2>
+                <p class="text-gray-500">La magia del Putumayo contada por quienes la vivieron</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8 items-start">
+                <!-- Trust Widget -->
+                <div class="md:w-1/4 bg-white p-8 rounded-xl shadow-lg text-center border-t-4 border-selva">
+                    <div class="text-green-500 text-2xl font-bold mb-2">EXCELENTE</div>
+                    <div class="flex justify-center text-yellow-400 mb-2">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-5xl font-bold text-gray-800 mb-2">4.9/5</p>
+                    <p class="text-sm text-gray-500">Más de 150 viajeros felices</p>
+                    <div class="mt-6 text-gray-400 text-xs uppercase tracking-widest">TripAdvisor / Google</div>
+                </div>
+
+                <!-- Reviews Carousel -->
+                <div class="md:w-3/4 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Review 1 -->
+                    <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300">
+                        <div class="text-yellow-400 text-xs mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <h4 class="font-bold text-xl mb-3 font-serif">Una experiencia mística</h4>
+                        <p class="text-gray-600 text-base mb-6 leading-relaxed">"La conexión con la naturaleza superó todas mis expectativas. Los guías locales son verdaderos guardianes de la selva."</p>
+                        <div class="flex items-center gap-4">
+                            <img src="6. SECCION DE REVIEWS/DSC04154.webp" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm" alt="User">
+                            <div>
+                                <p class="font-bold text-sm text-selva">Ana María G.</p>
+                                <p class="text-xs text-gray-400">Bogotá, Colombia</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 2 -->
+                    <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300">
+                        <div class="text-yellow-400 text-xs mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <h4 class="font-bold text-xl mb-3 font-serif">Seguridad y aventura</h4>
+                        <p class="text-gray-600 text-base mb-6 leading-relaxed">"Viajé sola y me sentí cuidada en todo momento. Los paisajes de Puerto Limón son inolvidables."</p>
+                        <div class="flex items-center gap-4">
+                            <img src="6. SECCION DE REVIEWS/DSC06822.webp" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm" alt="User">
+                            <div>
+                                <p class="font-bold text-sm text-selva">Karla R.</p>
+                                <p class="text-xs text-gray-400">Madrid, España</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. CONTACTO -->
+    <section id="contacto" class="bg-selva reveal">
+        <div class="container mx-auto px-6">
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+                <div class="md:w-1/2 relative">
+                    <img src="2.TOURS/DSC04025.jpg.webp" alt="Guía Experto" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/30"></div>
+                    <div class="absolute bottom-12 left-12 text-white">
+                        <h3 class="text-4xl font-bold mb-4 font-serif">Planifica tu Aventura</h3>
+                        <p class="text-lg opacity-90">Habla con un experto local hoy mismo.</p>
+                    </div>
+                </div>
+                <div class="md:w-1/2 p-16">
+                    <h2 class="text-4xl text-selva mb-8 font-serif">Contáctanos</h2>
+                    <form action="https://formspree.io/f/sumaselvatravel@gmail.com" method="POST" class="space-y-8">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Nombre Completo</label>
+                            <input type="text" name="name" required class="w-full border-b-2 border-gray-200 focus:border-selva outline-none py-3 transition text-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Correo Electrónico</label>
+                            <input type="email" name="email" required class="w-full border-b-2 border-gray-200 focus:border-selva outline-none py-3 transition text-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Teléfono</label>
+                            <input type="tel" name="phone" required class="w-full border-b-2 border-gray-200 focus:border-selva outline-none py-3 transition text-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Mensaje</label>
+                            <textarea name="message" rows="3" required class="w-full border-b-2 border-gray-200 focus:border-selva outline-none py-3 transition text-lg"></textarea>
+                        </div>
+                        <button type="submit" class="bg-terracota text-white px-10 py-4 rounded hover:bg-[#a04b32] transition w-full font-bold tracking-widest text-sm uppercase shadow-lg hover:shadow-xl transform hover:-translate-y-1">ENVIAR MENSAJE</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. FOOTER -->
+    <footer class="bg-[#050505] text-white pt-24 pb-16">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 border-b border-gray-800 pb-10">
+                <p class="text-white font-bold mb-6 tracking-[0.2em] text-sm">¡SÍGUENOS!</p>
+                <div class="flex justify-center space-x-10 text-3xl">
+                    <a href="https://www.instagram.com/sumaselvatravel" target="_blank" class="text-white hover:text-gray-300 transition transform hover:scale-110 hover:shadow-glow"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/sumaselvatravel2?locale=es_LA" target="_blank" class="text-white hover:text-gray-300 transition transform hover:scale-110 hover:shadow-glow"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com/@sumaselvatravel" target="_blank" class="text-white hover:text-gray-300 transition transform hover:scale-110 hover:shadow-glow"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16 text-base leading-loose font-medium">
+                <div>
+                    <h4 class="text-vibrante font-bold mb-6 uppercase tracking-wider">¿Planeando tu viaje?</h4>
+                    <ul class="space-y-4">
+                        <li><span class="block text-gray-400 text-xs uppercase">Línea de Atención</span> +57 320 8465802</li>
+                        <li><span class="block text-gray-400 text-xs uppercase">Horario</span> Lun - Dom: 07:00 - 19:00</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-vibrante font-bold mb-6 uppercase tracking-wider">Redes Sociales</h4>
+                    <ul class="space-y-4">
+                        <li><a href="https://www.instagram.com/sumaselvatravel" target="_blank" class="hover:text-gray-300 transition">@sumaselvatravel</a></li>
+                        <li><a href="https://www.facebook.com/sumaselvatravel2?locale=es_LA" target="_blank" class="hover:text-gray-300 transition">Suma Selva Travel</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-vibrante font-bold mb-6 uppercase tracking-wider">Contacto Global</h4>
+                    <ul class="space-y-4">
+                        <li>sumaselvatravel@gmail.com</li>
+                        <li>Puerto Limón, Putumayo</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-vibrante font-bold mb-6 uppercase tracking-wider">Nuestra Historia</h4>
+                    <p class="mb-6 text-sm text-gray-300">
+                        Suma Selva: Conectando viajeros con la magia ancestral y la biodiversidad del Putumayo. Un turismo que honra la vida.
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-10 flex flex-col md:flex-row justify-between items-center text-xs text-white">
+                <p class="italic font-serif text-lg font-bold mb-4 md:mb-0">"Tu viaje nos inspira"</p>
+                <div class="flex space-x-8">
+                    <a href="11. TERMINOS Y CONDICIONES/terminos.html#terminos" class="hover:text-vibrante transition-colors duration-300" target="_blank">Términos y Condiciones</a>
+
+                    <a href="11. TERMINOS Y CONDICIONES/terminos.html#politica" class="hover:text-vibrante transition-colors duration-300" target="_blank">Política de Privacidad</a>
+
+                    <span>&copy; 2026 Suma Selva.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/573208465802?text=Hola%20Suma%20Selva,%20me%20gustaría%20recibir%20información%20sobre%20sus%20tours%20en%20el%20Putumayo." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">¿Necesitas ayuda?</span>
+    </a>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+        });
+
+        // Swiper
+        var swiper = new Swiper(".hero-swiper", {
+            loop: true,
+            effect: "fade",
+            parallax: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            speed: 1000,
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+
+        // Scroll Reveal Animation (Legacy support if needed, but AOS handles most)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Mobile Menu Logic
+        const btnMenu = document.getElementById('btn-menu-movil');
+        const menuPrincipal = document.getElementById('menu-principal');
+        const menuIcon = btnMenu.querySelector('i');
+
+        if (btnMenu && menuPrincipal) {
+            btnMenu.addEventListener('click', () => {
+                // Toggle menu visibility classes
+                if (menuPrincipal.classList.contains('scale-y-0')) {
+                    // Open Menu
+                    menuPrincipal.classList.remove('scale-y-0', 'opacity-0');
+                    menuPrincipal.classList.add('scale-y-100', 'opacity-100');
+
+                    // Change Icon to X
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-times');
+                } else {
+                    // Close Menu
+                    menuPrincipal.classList.remove('scale-y-100', 'opacity-100');
+                    menuPrincipal.classList.add('scale-y-0', 'opacity-0');
+
+                    // Change Icon to Bars
+                    menuIcon.classList.remove('fa-times');
+                    menuIcon.classList.add('fa-bars');
+                }
+            });
+
+            // Close menu when clicking a link
+            menuPrincipal.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menuPrincipal.classList.remove('scale-y-100', 'opacity-100');
+                    menuPrincipal.classList.add('scale-y-0', 'opacity-0');
+
+                    // Reset Icon
+                    menuIcon.classList.remove('fa-times');
+                    menuIcon.classList.add('fa-bars');
+                });
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!menuPrincipal.contains(e.target) && !btnMenu.contains(e.target)) {
+                    if (menuPrincipal.classList.contains('scale-y-100')) {
+                        menuPrincipal.classList.remove('scale-y-100', 'opacity-100');
+                        menuPrincipal.classList.add('scale-y-0', 'opacity-0');
+                        menuIcon.classList.remove('fa-times');
+                        menuIcon.classList.add('fa-bars');
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

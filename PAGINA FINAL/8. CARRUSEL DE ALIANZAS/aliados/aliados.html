@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suma Selva - Aliados de Confianza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&family=Cinzel:wght@400;700&display=swap');
+        /* ===== VARIABLES GLOBALES (Coherencia con index.html) ===== */
+        :root {
+            --color-selva: #1a472a;
+            --color-cemento: #f4f4f2;
+            --color-terracota: #c15b3e;
+            --color-vibrante: #10b981;
+            --color-hueso: #fdfcf0;
+        }
+        /* ===== ESTILOS BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--color-hueso);
+            color: #333;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+        /* ===== NAVBAR (Coherencia con index.html) ===== */
+        nav {
+            background-color: rgba(26, 71, 42, 0.95);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        nav a:hover {
+            color: var(--color-terracota);
+        }
+        nav a span {
+            transition: all 0.3s ease;
+        }
+        /* ===== SECCIÓN HERO ALIADOS ===== */
+        .hero-aliados {
+            min-height: 40vh;
+            background: linear-gradient(135deg, var(--color-selva) 0%, #2d6a4f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-aliados::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="80" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+        .hero-aliados-content {
+            text-align: center;
+            color: white;
+            z-index: 10;
+            position: relative;
+        }
+        .hero-aliados h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        .hero-aliados p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.95;
+            letter-spacing: 0.05em;
+        }
+        @media (max-width: 768px) {
+            .hero-aliados h1 {
+                font-size: 2rem;
+            }
+            .hero-aliados p {
+                font-size: 1rem;
+            }
+        }
+        /* ===== SECCIÓN ALIADOS (GRID PROFESIONAL) ===== */
+        .aliados-section {
+            padding: 6rem 0;
+            background-color: var(--color-hueso);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--color-selva);
+            margin-bottom: 0.5rem;
+            font-style: italic;
+            font-weight: 700;
+        }
+        .section-header .subtitle {
+            color: #999;
+            font-size: 0.9rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-family: 'Cinzel', serif;
+            margin-bottom: 1.5rem;
+        }
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--color-terracota);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+        /* ===== TARJETAS DE ALIADOS (GRID LIMPIO) ===== */
+        .aliados-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        .aliado-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(26, 71, 42, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        .aliado-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            border-color: var(--color-vibrante);
+        }
+        /* ===== CARRUSEL DE IMÁGENES (SWIPER) ===== */
+        .aliado-carousel {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 100%);
+        }
+        .swiper-aliados {
+            width: 100%;
+            height: 100%;
+        }
+        .swiper-aliados .swiper-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+        }
+        .swiper-aliados img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .aliado-card:hover .swiper-aliados img {
+            transform: scale(1.08);
+        }
+        /* ===== BOTONES SWIPER PERSONALIZADOS ===== */
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: white !important;
+            background: rgba(26, 71, 42, 0.7) !important;
+            width: 45px !important;
+            height: 45px !important;
+            border-radius: 50%;
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .swiper-button-next:hover,
+        .swiper-button-prev:hover {
+            background: var(--color-vibrante) !important;
+            transform: scale(1.1);
+        }
+        .swiper-button-next::after,
+        .swiper-button-prev::after {
+            font-size: 18px !important;
+        }
+        /* ===== CONTENIDO DE TARJETA ===== */
+        .aliado-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .aliado-category {
+            color: var(--color-terracota);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+        .aliado-title {
+            font-size: 1.5rem;
+            color: var(--color-selva);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-style: italic;
+            line-height: 1.3;
+        }
+        .aliado-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        .aliado-description strong {
+            color: var(--color-selva);
+            font-weight: 600;
+        }
+        /* ===== BOTÓN CTA ===== */
+        .aliado-btn {
+            display: inline-block;
+            background: var(--color-selva);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(26, 71, 42, 0.3);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        .aliado-btn:hover {
+            background: var(--color-vibrante);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+        /* ===== SECCIÓN SECUNDARIA (BENEFICIOS) ===== */
+        .aliados-benefits {
+            background: linear-gradient(135deg, var(--color-selva) 0%, #2d6a4f 100%);
+            color: white;
+            padding: 4rem 0;
+            margin-top: 3rem;
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .benefit-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .benefit-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-terracota);
+        }
+        .benefit-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+        .benefit-card p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #050505;
+            color: white;
+            padding: 3rem 0 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        footer h4 {
+            color: var(--color-vibrante);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        footer p {
+            color: #999;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+        footer a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        footer a:hover {
+            color: var(--color-vibrante);
+        }
+        /* ===== WHATSAPP FLOTANTE ===== */
+        @keyframes pulse-custom {
+            0%, 80% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            85% {
+                transform: scale(1.1);
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            z-index: 1000;
+            animation: pulse-custom 2s infinite;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            animation: none;
+            transform: scale(1.15);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+        /* ===== ANIMACIONES AOS ===== */
+        [data-aos] {
+            opacity: 0;
+        }
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .aliados-section {
+                padding: 3rem 0;
+            }
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+            .aliados-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .aliado-carousel {
+                height: 250px;
+            }
+            .aliado-content {
+                padding: 1.5rem;
+            }
+            .aliados-benefits {
+                padding: 2rem 0;
+            }
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- ===== NAVBAR ===== -->
+<nav class="fixed w-full z-50 px-6 py-4 text-white border-b border-white/10 transition-all duration-300">
+    <div class="w-full flex justify-between items-center relative px-10">
+
+        <!-- Branding (Left) -->
+        <div class="flex items-center gap-4 z-50">
+            <img src="../../7. QUIENES SOMOS/logo.webp" alt="Logo Suma Selva" class="h-24 w-auto brightness-0 invert">
+            <div class="flex flex-col">
+                <span class="font-cinzel text-2xl font-black tracking-[0.2em] leading-none">SUMA</span>
+                <span class="font-cinzel text-base font-bold tracking-[0.35em] leading-none">SELVA</span>
+            </div>
+        </div>
+
+        <!-- Navigation Links (Center) -->
+        <div class="hidden md:flex absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 space-x-12 text-lg tracking-widest font-bold">
+            <a href="../../index.html" class="hover:text-terracota transition duration-300 relative group">
+                HOME
+                <span class="absolute -bottom-2 left-0 w-0 h-0.5 bg-terracota transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="../../index.html#tours" class="hover:text-terracota transition duration-300 relative group">
+                TOURS
+                <span class="absolute -bottom-2 left-0 w-0 h-0.5 bg-terracota transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="../../index.html#nosotros" class="hover:text-terracota transition duration-300 relative group">
+                NOSOTROS
+                <span class="absolute -bottom-2 left-0 w-0 h-0.5 bg-terracota transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="aliados.html" class="hover:text-terracota transition duration-300 relative group">
+                ALIADOS
+                <span class="absolute -bottom-2 left-0 w-0 h-0.5 bg-terracota transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="../../index.html#contacto" class="hover:text-terracota transition duration-300 relative group">
+                CONTACTO
+                <span class="absolute -bottom-2 left-0 w-0 h-0.5 bg-terracota transition-all duration-300 group-hover:w-full"></span>
+            </a>
+        </div>
+
+        <!-- Right Side Items -->
+        <div class="flex items-center gap-8">
+            <!-- Fondo Emprender Logo (Desktop) -->
+            <div class="hidden md:block">
+                <a href="https://www.sena.edu.co/es-co/trabajo/Paginas/fondo-emprender.aspx" target="_blank" rel="noopener noreferrer">
+                    <img src="../../1. HERO SECTION/SENA FONDO E-01.webp"
+                         alt="Sena Fondo Emprender"
+                         class="h-20 w-auto opacity-90 hover:opacity-100 transition-opacity brightness-0 invert">
+                </a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="btn-menu-movil" class="md:hidden text-3xl z-50 transition-transform duration-300"><i class="fas fa-bars"></i></button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Container -->
+    <div id="menu-principal" class="absolute top-full left-0 w-full bg-[#1a472a] z-50 flex flex-col shadow-xl border-t border-white/10 transition-all duration-500 ease-in-out origin-top transform scale-y-0 opacity-0">
+        <a href="../../index.html" class="block w-full py-5 px-8 text-white text-lg font-serif tracking-widest border-b border-white/10 hover:bg-black/20 hover:text-terracota hover:pl-10 transition-all duration-300">HOME</a>
+        <a href="../../index.html#tours" class="block w-full py-5 px-8 text-white text-lg font-serif tracking-widest border-b border-white/10 hover:bg-black/20 hover:text-terracota hover:pl-10 transition-all duration-300">TOURS</a>
+        <a href="../../index.html#nosotros" class="block w-full py-5 px-8 text-white text-lg font-serif tracking-widest border-b border-white/10 hover:bg-black/20 hover:text-terracota hover:pl-10 transition-all duration-300">NOSOTROS</a>
+        <a href="aliados.html" class="block w-full py-5 px-8 text-white text-lg font-serif tracking-widest border-b border-white/10 hover:bg-black/20 hover:text-terracota hover:pl-10 transition-all duration-300">ALIADOS</a>
+        <a href="../../index.html#contacto" class="block w-full py-5 px-8 text-white text-lg font-serif tracking-widest border-b border-white/10 hover:bg-black/20 hover:text-terracota hover:pl-10 transition-all duration-300">CONTACTO</a>
+    </div>
+</nav>
+<!-- ===== HERO SECTION ===== -->
+<section class="hero-aliados pt-24">
+    <div class="hero-aliados-content">
+        <h1 data-aos="fade-up">Nuestros Aliados</h1>
+        <p data-aos="fade-up" data-aos-delay="200">Descanso, sabor y experiencias auténticas en el Putumayo</p>
+    </div>
+</section>
+<!-- ===== SECCIÓN PRINCIPAL DE ALIADOS ===== -->
+<section class="aliados-section">
+    <div class="container mx-auto px-6">
+        <!-- Header -->
+        <div class="section-header" data-aos="fade-up">
+            <span class="subtitle">Descanso y Sabor</span>
+            <h2>Nuestros Aliados Estratégicos</h2>
+            <div class="divider"></div>
+        </div>
+        <!-- Grid de Aliados -->
+        <div class="aliados-grid">
+            <!-- Aliado 1: ALGO BONITO GASTROBAR -->
+            <div class="aliado-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="aliado-carousel">
+                    <div class="swiper swiper-aliados">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <img src="ALGO BONITO/algo bonito 1.webp" alt="Algo Bonito 1">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="ALGO BONITO/algo bonito 2.webp" alt="Algo Bonito 2">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="ALGO BONITO/algo bonito 3.webp" alt="Algo Bonito 3">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="ALGO BONITO/algo bonito 4.webp" alt="Algo Bonito 4">
+                            </div>
+                        </div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </div>
+                <div class="aliado-content">
+                    <span class="aliado-category">Restaurante</span>
+                    <h3 class="aliado-title">Algo Bonito Gastrobar</h3>
+                    <p class="aliado-description">
+                        <strong>Sabores que Inspiran Aventura.</strong> El refugio perfecto te espera en Algo Bonito Gastrobar. Especialistas en cocina de origen, traemos lo mejor "del río a tu mesa" con tilapias doradas y bagres en salsa de coco. ¡La parada obligatoria para el explorador!
+                    </p>
+                    <a href="https://wa.me/573208465802" target="_blank" class="aliado-btn">
+                        Reservar Mesa
+                    </a>
+                </div>
+            </div>
+            <!-- Aliado 2: SHASTA PARADISE -->
+            <div class="aliado-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="aliado-carousel">
+                    <div class="swiper swiper-aliados">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <img src="SHASTA PARAISO/shatsa 4.webp" alt="Shasta 4">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="SHASTA PARAISO/shatsa 1.webp" alt="Shasta 1">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="SHASTA PARAISO/shatsa 2.webp" alt="Shasta 2">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="SHASTA PARAISO/shatsa 3.webp" alt="Shasta 3">
+                            </div>
+                        </div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </div>
+                <div class="aliado-content">
+                    <span class="aliado-category">Ecoturismo & Bienestar</span>
+                    <h3 class="aliado-title">Shasta Paradise</h3>
+                    <p class="aliado-description">
+                        Un espacio de ecoturismo sostenible ubicado en la Bota Caucana. Creamos experiencias auténticas de descanso, sanación y reconexión personal rodeados de naturaleza, pensados para vivir en armonía con el entorno y la sabiduría ancestral.
+                    </p>
+                    <a href="https://wa.me/573208465802" target="_blank" class="aliado-btn">
+                        Reconectar
+                    </a>
+                </div>
+            </div>
+            <!-- Aliado 3: PORTAL DEL SOL -->
+            <div class="aliado-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="aliado-carousel">
+                    <div class="swiper swiper-aliados">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <img src="PORTAL DEL SOL/portal del sol 4.webp" alt="Portal 4">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="PORTAL DEL SOL/portal del sol 1.webp" alt="Portal 1">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="PORTAL DEL SOL/portal del sol 2.webp" alt="Portal 2">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="PORTAL DEL SOL/portal del sol 3.webp" alt="Portal 3">
+                            </div>
+                        </div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </div>
+                <div class="aliado-content">
+                    <span class="aliado-category">Aventura Nocturna</span>
+                    <h3 class="aliado-title">Hostal Portal del Sol</h3>
+                    <p class="aliado-description">
+                        Conviértete en un explorador de la noche con nuestro Safari Nocturno. Una travesía dedicada a la observación de ranas cristal y serpientes. Es mucho más que un recorrido; es una lección de respeto por la vida que habita en la selva.
+                    </p>
+                    <a href="https://wa.me/573208465802" target="_blank" class="aliado-btn">
+                        Ver Safari
+                    </a>
+                </div>
+            </div>
+            <!-- Aliado 4: POSADA DANTAYACO -->
+            <div class="aliado-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="aliado-carousel">
+                    <div class="swiper swiper-aliados">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <img src="POSADA TURISTICA DANTAYACO/dantayaco 6.webp" alt="Dantayaco 6">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="POSADA TURISTICA DANTAYACO/dantayaco 1.webp" alt="Dantayaco 1">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="POSADA TURISTICA DANTAYACO/dantayaco 2.webp" alt="Dantayaco 2">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="POSADA TURISTICA DANTAYACO/dantayaco 3.webp" alt="Dantayaco 3">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="POSADA TURISTICA DANTAYACO/dantayaco 4.webp" alt="Dantayaco 4">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="POSADA TURISTICA DANTAYACO/dantayaco 5.webp" alt="Dantayaco 5">
+                            </div>
+                        </div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </div>
+                <div class="aliado-content">
+                    <span class="aliado-category">Puerta al Fin del Mundo</span>
+                    <h3 class="aliado-title">Posada Dantayaco</h3>
+                    <p class="aliado-description">
+                        Ubicada frente al sendero hacia la cascada del Fin del Mundo. Contamos con un mirador de aves único y arquitectura que rinde tributo a la frescura del entorno. Somos el punto de partida hacia el misticismo del río Dantayaco.
+                    </p>
+                    <a href="https://wa.me/573208465802" target="_blank" class="aliado-btn">
+                        Explorar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ===== SECCIÓN BENEFICIOS ===== -->
+<section class="aliados-benefits">
+    <div class="container mx-auto px-6">
+        <div class="section-header mb-8" data-aos="fade-up">
+            <h2 style="color: white; margin-bottom: 1rem;">¿Por qué elegir nuestros aliados?</h2>
+            <div class="divider" style="background: var(--color-terracota);"></div>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="benefit-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h4>Autenticidad Garantizada</h4>
+                <p>Cada aliado comparte nuestra visión de turismo responsable y respeto por la naturaleza.</p>
+            </div>
+            <div class="benefit-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="benefit-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h4>Seguridad y Calidad</h4>
+                <p>Seleccionados cuidadosamente para ofrecerte experiencias seguras y de excelente calidad.</p>
+            </div>
+            <div class="benefit-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="benefit-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h4>Apoyo a la Comunidad</h4>
+                <p>Al elegir nuestros aliados, apoyas directamente la economía local y la preservación cultural.</p>
+            </div>
+            <div class="benefit-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="benefit-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h4>Sostenibilidad</h4>
+                <p>Comprometidos con prácticas ecológicas que protegen el Putumayo para futuras generaciones.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="container mx-auto px-6 pb-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 border-b border-gray-800 pb-8">
+            <div>
+                <h4>¿Planeando tu viaje?</h4>
+                <p>+57 320 8465802</p>
+                <p class="text-xs text-gray-500 mt-2">Lun - Dom: 07:00 - 19:00</p>
+            </div>
+            <div>
+                <h4>Nuestros Aliados</h4>
+                <p>Descubre experiencias auténticas en el Putumayo con nuestros socios de confianza.</p>
+            </div>
+            <div>
+                <h4>Contacto</h4>
+                <p>sumaselvatravel@gmail.com</p>
+                <p>Puerto Limón, Putumayo</p>
+            </div>
+            <div>
+                <h4>Síguenos</h4>
+                <div class="flex gap-4 text-lg">
+                    <a href="https://www.instagram.com/sumaselvatravel" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/sumaselvatravel2" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com/@sumaselvatravel" target="_blank"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center pt-4 border-t border-gray-800">
+            <p class="italic text-sm mb-2">"Tu viaje nos inspira"</p>
+            <p class="text-xs text-gray-500">&copy; 2026 Suma Selva. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
+<!-- ===== WHATSAPP FLOTANTE ===== -->
+<a href="https://wa.me/573208465802" class="whatsapp-float" target="_blank" title="Contactar por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+<!-- ===== SCRIPTS ===== -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<script>
+    // Inicializar AOS
+    AOS.init({
+        duration: 1000,
+        once: true,
+        offset: 100
+    });
+    // Inicializar Swiper para cada carrusel de aliados
+    document.addEventListener('DOMContentLoaded', function () {
+        const swipers = document.querySelectorAll('.swiper-aliados');
+        swipers.forEach(swiper => {
+            new Swiper(swiper, {
+                loop: true,
+                speed: 900,
+                autoplay: {
+                    delay: 4500,
+                    disableOnInteraction: false
+                },
+                navigation: {
+                    nextEl: swiper.parentElement.querySelector('.swiper-button-next'),
+                    prevEl: swiper.parentElement.querySelector('.swiper-button-prev')
+                },
+                keyboard: true
+            });
+        });
+    });
+    // Navbar scroll effect
+    const navbar = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.style.background = 'rgba(26, 71, 42, 0.98)';
+            navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+        } else {
+            navbar.style.background = 'rgba(26, 71, 42, 0.95)';
+            navbar.style.boxShadow = 'none';
+        }
+    });
+
+    // Mobile Menu Logic
+    const btnMenu = document.getElementById('btn-menu-movil');
+    const menuPrincipal = document.getElementById('menu-principal');
+    const menuIcon = btnMenu.querySelector('i');
+
+    if (btnMenu && menuPrincipal) {
+        btnMenu.addEventListener('click', () => {
+            // Toggle menu visibility classes
+            if (menuPrincipal.classList.contains('scale-y-0')) {
+                // Open Menu
+                menuPrincipal.classList.remove('scale-y-0', 'opacity-0');
+                menuPrincipal.classList.add('scale-y-100', 'opacity-100');
+
+                // Change Icon to X
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+            } else {
+                // Close Menu
+                menuPrincipal.classList.remove('scale-y-100', 'opacity-100');
+                menuPrincipal.classList.add('scale-y-0', 'opacity-0');
+
+                // Change Icon to Bars
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Close menu when clicking a link
+        menuPrincipal.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuPrincipal.classList.remove('scale-y-100', 'opacity-100');
+                menuPrincipal.classList.add('scale-y-0', 'opacity-0');
+
+                // Reset Icon
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!menuPrincipal.contains(e.target) && !btnMenu.contains(e.target)) {
+                if (menuPrincipal.classList.contains('scale-y-100')) {
+                    menuPrincipal.classList.remove('scale-y-100', 'opacity-100');
+                    menuPrincipal.classList.add('scale-y-0', 'opacity-0');
+                    menuIcon.classList.remove('fa-times');
+                    menuIcon.classList.add('fa-bars');
+                }
+            }
+        });
+    }
+</script>
+</body>
+</html>
